@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Дасгалжуулагч</h3>
+
+<form method="POST">
+  <input class="form-control mb-2" name="fullname" placeholder="Нэр">
+  <select class="form-control mb-2" name="position">
+    {% for p in positions %}
+      <option value="{{ p.pid }}">{{ p.pname }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-success mb-3">Нэмэх</button>
+</form>
+
+<table class="table table-bordered">
+<tr><th>Нэр</th><th>Албан тушаал</th><th>Үйлдэл</th></tr>
+{% for c in coaches %}
+<tr>
+<td>{{ c.cname }}</td>
+<td>{{ c.position_name }}</td>
+<td>
+  <a href="/coach/edit/{{ c.cid }}" class="btn btn-primary btn-sm">Засах</a>
+  <a href="/coach/delete/{{ c.cid }}" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')" class="btn btn-danger btn-sm">Устгах</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

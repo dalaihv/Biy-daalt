@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Дасгал</h3>
+
+<form method="POST">
+    <label for=""><strong>Дасгал</strong></label>
+  <select class="form-control mb-2" name="category">
+    {% for ec in categories %}
+      <option value="{{ ec.eid }}">{{ ec.ename }}</option>
+    {% endfor %}
+  </select>
+      <label for=""><strong>Дасгалжуулагч</strong></label>
+  <select class="form-control mb-2" name="coach">
+    {% for c in coaches %}
+      <option value="{{ c.cid }}">{{ c.cname }}</option>
+    {% endfor %}
+  </select>
+        <label for=""><strong>Гишүүн</strong></label>
+  <select class="form-control mb-2" name="member">
+    {% for m in members %}
+      <option value="{{ m.mid }}">{{ m.mname }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-success mb-3">Нэмэх</button>
+</form>
+
+<table class="table table-bordered">
+<tr><th>Дасгал</th><th>Дасгалжуулагч</th><th>Дасгалжуулагч</th><th>Үйлдэл</th></tr>
+{% for e in exercises %}
+<tr>
+<td>{{ e.category_name }}</td>
+<td>{{ e.coach_name }}</td>
+<td>{{ e.member_name}}</td>
+<td>
+  <a href="/exercise/edit/{{ e.eeid }}" class="btn btn-primary btn-sm">Засах</a>
+  <a href="/exercise/delete/{{ e.eeid }}" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')" class="btn btn-danger btn-sm">Устгах</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}

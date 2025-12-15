@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Гишүүн засах</h3>
+
+<form method="POST">
+  <input class="form-control mb-2" name="fullname" value="{{ member.mname }}">
+  <select class="form-control mb-2" name="membership_type">
+    {% for mt in membership_types %}
+      <option value="{{ mt.mtid }}" {% if mt.id == member.mtid %}selected{% endif %}>{{ mt.mtname }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-success">Хадгалах</button>
+</form>
+{% endblock %}

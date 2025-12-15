@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Дасгалжуулагч засах</h3>
+
+<form method="POST">
+  <input class="form-control mb-2" name="fullname" value="{{ coach.cname }}">
+  <select class="form-control mb-2" name="position">
+    {% for p in positions %}
+      <option value="{{ p.pid }}" {% if p.pid == coach.pid %}selected{% endif %}>{{ p.pname }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-success">Хадгалах</button>
+</form>
+{% endblock %}

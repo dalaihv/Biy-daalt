@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Дасгал засах</h3>
+
+<form method="POST">
+  <select class="form-control mb-2" name="category">
+    {% for ec in categories %}
+      <option value="{{ ec.eid }}" {% if ec.eid == exercise.eid %}selected{% endif %}>{{ ec.ename }}</option>
+    {% endfor %}
+  </select>
+  <select class="form-control mb-2" name="coach">
+    {% for c in coaches %}
+      <option value="{{ c.cid }}" {% if c.cid == exercise.cid %}selected{% endif %}>{{ c.cname }}</option>
+    {% endfor %}
+  </select>
+  <select class="form-control mb-2" name="member">
+    {% for m in members %}
+      <option value="{{ m.mid }}" {% if m.mid == exercise.mid %}selected{% endif %}>{{ m.mname }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-success">Хадгалах</button>
+</form>
+{% endblock %}

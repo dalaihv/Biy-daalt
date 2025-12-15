@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+{% block content %}
+<h3>Гишүүд</h3>
+
+<form method="POST">
+  <input class="form-control mb-2" name="fullname" placeholder="Гишүүний нэр">
+  <select class="form-control mb-2" name="membership_type">
+    {% for mt in membership_types %}
+      <option value="{{ mt.mtid }}">{{ mt.mtname }}</option>
+    {% endfor %}
+  </select>
+  <button class="btn btn-success mb-3">Нэмэх</button>
+</form>
+
+<table class="table table-bordered">
+<tr><th>Нэр</th><th>Гишүүн төрөл</th><th>Үйлдэл</th></tr>
+{% for m in members %}
+<tr>
+<td>{{ m.mname }}</td>
+<td>{{ m.membership_name }}</td>
+<td>
+  <a href="/member/edit/{{ m.mid }}" class="btn btn-primary btn-sm">Засах</a>
+  <a href="/member/delete/{{ m.mid }}" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')" class="btn btn-danger btn-sm">Устгах</a>
+</td>
+</tr>
+{% endfor %}
+</table>
+{% endblock %}
