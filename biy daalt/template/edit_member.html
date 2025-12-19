@@ -1,14 +1,36 @@
 {% extends 'base.html' %}
 {% block content %}
-<h3>Гишүүн засах</h3>
 
-<form method="POST">
-  <input class="form-control mb-2" name="fullname" value="{{ member.mname }}">
-  <select class="form-control mb-2" name="membership_type">
-    {% for mt in membership_types %}
-      <option value="{{ mt.mtid }}" {% if mt.id == member.mtid %}selected{% endif %}>{{ mt.mtname }}</option>
-    {% endfor %}
-  </select>
-  <button class="btn btn-success">Хадгалах</button>
-</form>
+<div class="card mx-auto mt-5" style="max-width: 500px; box-shadow: 0 4px 12px rgba(0,0,0,0.1); border-radius: 12px;">
+  <div class="card-body">
+    <h3 class="card-title mb-4 text-center">Гишүүн засах</h3>
+
+    <form method="POST">
+      <!-- Гишүүний нэр -->
+      <div class="mb-3">
+        <label class="form-label">Нэр</label>
+        <input type="text" class="form-control" name="fullname" value="{{ member.mname }}" required>
+      </div>
+
+      <!-- Membership төрөл -->
+      <div class="mb-3">
+        <label class="form-label">Membership төрөл</label>
+        <select class="form-select" name="membership_type" required>
+          {% for mt in membership_types %}
+            <option value="{{ mt.mtid }}" {% if mt.mtid == member.mtid %}selected{% endif %}>
+              {{ mt.mtname }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-success">Хадгалах</button>
+        <a href="{{ url_for('members') }}" class="btn btn-secondary">Буцах</a>
+      </div>
+    </form>
+  </div>
+</div>
+
 {% endblock %}

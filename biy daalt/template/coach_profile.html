@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card mx-auto mt-5" style="max-width: 700px; background: linear-gradient(135deg,#1a1a1a,#2c2c2c); border-radius: 15px; box-shadow:0 8px 20px rgba(255,63,63,0.3);">
+  
+  <!-- Coach зураг -->
+  {% if coach.image %}
+    <img src="{{ url_for('static', filename='uploads/' + coach.image) }}"
+         class="card-img-top img-fluid rounded-circle mt-4"
+         alt="{{ coach.cname }}"
+         style="width: 150px; height: 150px; object-fit: cover; margin: 0 auto; display: block; border:3px solid #ff3f3f;">
+  {% else %}
+    <img src="{{ url_for('static', filename='default_coach.png') }}"
+         class="card-img-top img-fluid rounded-circle mt-4"
+         alt="Default coach image"
+         style="width: 150px; height: 150px; object-fit: cover; margin: 0 auto; display: block; border:3px solid #ff3f3f;">
+  {% endif %}
+
+  <div class="card-body text-center">
+    <h3 class="card-title" style="color:#ff3f3f; text-shadow:0 0 6px #ff3f3f;">{{ coach.cname }}</h3>
+    <p class="text-light"><strong>Албан тушаал:</strong> {{ coach.position_name }}</p>
+
+    {% if coach.achievements %}
+      <hr style="border-color:#ff3f3f;">
+      <h5 class="mt-3 text-warning">Амжилтын түүх</h5>
+      <p class="text-light">{{ coach.achievements }}</p>
+    {% endif %}
+
+    {% if members %}
+      <hr style="border-color:#ff3f3f;">
+      <h5 class="mt-3 text-info">Хариуцсан гишүүд</h5>
+      <ul class="list-group list-group-flush mb-3">
+        {% for m in members %}
+          <li class="list-group-item" style="background:#2c2c2c; color:#fff; border:none;">{{ m.mname }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    {% if exercises %}
+      <hr style="border-color:#ff3f3f;">
+      <h5 class="mt-3 text-success">Дасгалууд</h5>
+      <ul class="list-group list-group-flush mb-3">
+        {% for ex in exercises %}
+          <li class="list-group-item" style="background:#2c2c2c; color:#fff; border:none;">{{ ex.ename }}</li>
+        {% endfor %}
+      </ul>
+    {% endif %}
+
+    <div class="d-flex justify-content-center mt-3 mb-4 gap-2">
+      <a href="{{ url_for('edit_coach', id=coach.cid) }}" 
+         class="btn btn-lg" style="background: linear-gradient(45deg,#ff3f3f,#ff8c00); color:#fff; font-weight:bold; transition:0.3s;">Засах</a>
+      <a href="{{ url_for('coaches') }}" 
+         class="btn btn-secondary btn-lg" style="background:#555; color:#fff;">Буцах</a>
+    </div>
+  </div>
+</div>
+
+<style>
+.btn-lg:hover {
+  transform: scale(1.05);
+  background: linear-gradient(45deg,#ff8c00,#ff3f3f) !important;
+}
+</style>
+
+{% endblock %}

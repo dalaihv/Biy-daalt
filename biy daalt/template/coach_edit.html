@@ -1,0 +1,81 @@
+{% extends 'base.html' %}
+{% block content %}
+
+<div class="card mx-auto mt-5" style="max-width: 600px; background: linear-gradient(135deg,#1a1a1a,#2c2c2c); box-shadow:0 8px 20px rgba(255,63,63,0.3); border:none; border-radius: 12px;">
+  <div class="card-body">
+    <h3 class="card-title mb-4 text-center" style="color:#ff3f3f; text-shadow:0 0 8px #ff3f3f;">Дасгалжуулагч засах</h3>
+
+    <form method="POST" enctype="multipart/form-data">
+
+      <!-- Coach нэр -->
+      <div class="mb-3">
+        <label class="form-label text-white">Нэр</label>
+        <input type="text" class="form-control" name="fullname"
+               value="{{ coach.cname }}" required
+               style="background-color:#2c2c2c; color:#fff; border:1px solid #555;">
+      </div>
+
+      <!-- Албан тушаал -->
+      <div class="mb-3">
+        <label class="form-label text-white">Албан тушаал</label>
+        <select class="form-select" name="position" required
+                style="background-color:#2c2c2c; color:#fff; border:1px solid #555;">
+          {% for p in positions %}
+            <option value="{{ p.pid }}" {% if p.pid == coach.pid %}selected{% endif %}>{{ p.pname }}</option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Амжилтын түүх -->
+      <div class="mb-3">
+        <label class="form-label text-white">Амжилтын түүх</label>
+        <textarea class="form-control" name="achievements" rows="4"
+                  style="background-color:#2c2c2c; color:#fff; border:1px solid #555;">{{ coach.achievements }}</textarea>
+      </div>
+
+      <!-- Хуучин зураг -->
+      <input type="hidden" name="old_image" value="{{ coach.image }}">
+
+      <!-- Шинэ зураг -->
+      <div class="mb-3">
+        <label class="form-label text-white">Зураг солих</label>
+        <input type="file" class="form-control" name="image"
+               style="background-color:#2c2c2c; color:#fff; border:1px solid #555;">
+      </div>
+
+      <!-- Одоогийн зураг preview -->
+      {% if coach.image %}
+        <div class="mb-3 text-center">
+          <p style="color:#fff;">Одоогийн зураг:</p>
+          <img src="{{ url_for('static', filename='uploads/' + coach.image) }}"
+               class="img-thumbnail" width="150">
+        </div>
+      {% endif %}
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-between">
+        <button type="submit" class="btn btn-lg" 
+                style="background: linear-gradient(45deg,#ff3f3f,#ff8c00); color:#fff; font-weight:bold; transition:0.3s;">
+          Хадгалах
+        </button>
+        <a href="{{ url_for('coaches') }}" class="btn btn-secondary btn-lg">Буцах</a>
+      </div>
+
+    </form>
+  </div>
+</div>
+
+<style>
+.form-control:focus, .form-select:focus {
+    border-color: #ff3f3f;
+    box-shadow: 0 0 8px rgba(255,63,63,0.5);
+    background-color: #2c2c2c;
+    color: #fff;
+}
+.btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(45deg,#ff8c00,#ff3f3f) !important;
+}
+</style>
+
+{% endblock %}

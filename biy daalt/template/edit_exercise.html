@@ -1,23 +1,61 @@
 {% extends 'base.html' %}
 {% block content %}
-<h3>Дасгал засах</h3>
 
-<form method="POST">
-  <select class="form-control mb-2" name="category">
-    {% for ec in categories %}
-      <option value="{{ ec.eid }}" {% if ec.eid == exercise.eid %}selected{% endif %}>{{ ec.ename }}</option>
-    {% endfor %}
-  </select>
-  <select class="form-control mb-2" name="coach">
-    {% for c in coaches %}
-      <option value="{{ c.cid }}" {% if c.cid == exercise.cid %}selected{% endif %}>{{ c.cname }}</option>
-    {% endfor %}
-  </select>
-  <select class="form-control mb-2" name="member">
-    {% for m in members %}
-      <option value="{{ m.mid }}" {% if m.mid == exercise.mid %}selected{% endif %}>{{ m.mname }}</option>
-    {% endfor %}
-  </select>
-  <button class="btn btn-success">Хадгалах</button>
-</form>
+<div class="card mx-auto mt-5" style="
+        max-width: 500px; 
+        border-radius: 15px; 
+        box-shadow: 0 6px 20px rgba(0,0,0,0.2); 
+        background: linear-gradient(145deg, #1e3c72, #2a5298); 
+        color: #fff;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;">
+  
+  <div class="card-body">
+    <h3 class="card-title mb-4 text-center" style="color:#fff;">Гишүүн засах</h3>
+
+    <form method="POST">
+      
+      <!-- Гишүүний нэр -->
+      <div class="mb-3">
+        <label class="form-label" style="color:#fff;">Нэр</label>
+        <input type="text" class="form-control" name="fullname" 
+               value="{{ member.mname }}" required
+               style="background-color: rgba(255,255,255,0.1); color:#fff; border:1px solid #fff;">
+      </div>
+
+      <!-- Membership төрөл -->
+      <div class="mb-3">
+        <label class="form-label" style="color:#fff;">Membership төрөл</label>
+        <select class="form-select" name="membership_type" required
+                style="background-color: rgba(255,255,255,0.1); color:#fff; border:1px solid #fff;">
+          {% for mt in membership_types %}
+            <option value="{{ mt.mtid }}" {% if mt.mtid == member.mtid %}selected{% endif %}
+                    style="color:#000; background-color:#fff;">
+              {{ mt.mtname }}
+            </option>
+          {% endfor %}
+        </select>
+      </div>
+
+      <!-- Buttons -->
+      <div class="d-flex justify-content-between mt-4">
+        <button type="submit" class="btn btn-danger btn-lg flex-fill me-2" 
+                style="border:none; background: #ff3f3f; color:#fff;">Хадгалах</button>
+        <a href="{{ url_for('members') }}" class="btn btn-secondary btn-lg flex-fill ms-2" style="color:#fff;">Буцах</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Hover effect -->
+<style>
+.card:hover {
+    transform: translateY(-7px) scale(1.02);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+.form-select option {
+    color: #000; /* Option text хар өнгөтэй */
+}
+
+</style>
+
 {% endblock %}

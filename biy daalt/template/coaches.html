@@ -1,28 +1,57 @@
 {% extends 'base.html' %}
 {% block content %}
-<h3>Дасгалжуулагч</h3>
 
-<form method="POST">
-  <input class="form-control mb-2" name="fullname" placeholder="Нэр">
-  <select class="form-control mb-2" name="position">
-    {% for p in positions %}
-      <option value="{{ p.pid }}">{{ p.pname }}</option>
-    {% endfor %}
-  </select>
-  <button class="btn btn-success mb-3">Нэмэх</button>
-</form>
+<div class="d-flex justify-content-between align-items-center mb-4">
+  <h2 class="fw-bold display-5">Дасгалжуулагчид</h2>
+  <a href="{{ url_for('add_coach') }}" class="btn btn-success btn-lg px-4 py-2">
+    + Дасгалжуулагч нэмэх
+  </a>
+</div>
 
-<table class="table table-bordered">
-<tr><th>Нэр</th><th>Албан тушаал</th><th>Үйлдэл</th></tr>
-{% for c in coaches %}
-<tr>
-<td>{{ c.cname }}</td>
-<td>{{ c.position_name }}</td>
-<td>
-  <a href="/coach/edit/{{ c.cid }}" class="btn btn-primary btn-sm">Засах</a>
-  <a href="/coach/delete/{{ c.cid }}" onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')" class="btn btn-danger btn-sm">Устгах</a>
-</td>
-</tr>
-{% endfor %}
-</table>
+<div class="row g-4">
+  {% for c in coaches %}
+    <div class="col-md-6 col-lg-4">
+      <div class="card shadow-lg h-100 border-0 hover-scale" style="border-radius: 15px; transition: transform 0.2s;">
+        <div class="d-flex align-items-center p-4">
+          
+          <!-- Зураг -->
+          {% if c.image %}
+            <img src="{{ url_for('static', filename='uploads/' + c.image) }}"
+                 class="rounded-circle border border-3"
+                 style="width:100px; height:100px; object-fit:cover; border-color:#ff3f3f;">
+          {% else %}
+            <img src="{{ url_for('static', filename='default_coach.png') }}"
+                 class="rounded-circle border border-3"
+                 style="width:100px; height:100px; object-fit:cover; border-color:#ff3f3f;">
+          {% endif %}
+
+          <!-- Name & Position -->
+          <div class="ms-4 flex-grow-1">
+            <a href="{{ url_for('coach_profile', id=c.cid) }}"
+               class="fw-bold fs-4 text-decoration-none">{{ c.cname }}</a>
+            <p class="fs-5 mb-3" style="color:#f0f0f0;">{{ c.position_name }}</p> <!-- Цайвар өнгө -->
+
+            <!-- Buttons -->
+            <div class="d-flex gap-3">
+              <a href="{{ url_for('edit_coach', id=c.cid) }}"
+                 class="btn btn-primary btn-lg flex-fill py-2">Засах</a>
+              <a href="{{ url_for('delete_coach', id=c.cid) }}"
+                 onclick="return confirm('Та устгахдаа итгэлтэй байна уу?')"
+                 class="btn btn-danger btn-lg flex-fill py-2">Устгах</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+<!-- Hover effect -->
+<style>
+.hover-scale:hover {
+    transform: translateY(-7px) scale(1.03);
+    box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+}
+</style>
+
 {% endblock %}

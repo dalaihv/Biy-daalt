@@ -1,13 +1,17 @@
 {% extends 'base.html' %}
 {% block content %}
-<div class="text-center mt-5">
-    <h1>Welcome to Gym Management System</h1>
-    <p class="lead">Manage Coaches, Members, and Exercises easily.</p>
-    
-    <div class="d-flex justify-content-center mt-4 gap-3">
-        <a href="{{ url_for('coaches') }}" class="btn btn-primary btn-lg">Coaches</a>
-        <a href="{{ url_for('members') }}" class="btn btn-success btn-lg">Members</a>
-        <a href="{{ url_for('exercises') }}" class="btn btn-warning btn-lg">Exercises</a>
+
+<div class="d-flex justify-content-center mt-5">
+  <div class="card text-center shadow-lg p-4" style="max-width: 700px; border-radius: 15px;">
+    <h1 class="mb-3">Welcome to Gym Management System</h1>
+    <p class="lead mb-4">Manage Coaches, Members, and Exercises easily.</p>
+
+    <div class="d-flex justify-content-center gap-3 flex-wrap">
+      <a href="{{ url_for('coaches') }}" class="btn btn-primary btn-lg">Coaches</a>
+      <a href="{{ url_for('members') }}" class="btn btn-success btn-lg">Members</a>
+      <a href="{{ url_for('exercises') }}" class="btn btn-warning btn-lg">Exercises</a>
     </div>
+  </div>
 </div>
+
 {% endblock %}

@@ -1,30 +1,32 @@
 from flask import Flask, render_template, request, redirect, url_for
 import sqlite3
+import os
+from werkzeug.utils import secure_filename
 
 app = Flask(__name__, template_folder='template')
 DB_NAME = 'daalt.db'
+
+UPLOAD_FOLDER = 'static/uploads'
+app.config['UPLOAD_FOLDER'] = UPLOAD_FOLDER
 
 @app.route('/')
 def index():
     return render_template('index.html')
 
 
-@app.route('/coaches', methods=['GET', 'POST'])
+@app.route('/coaches')
 def coaches():
     conn = sqlite3.connect(DB_NAME)
     conn.row_factory = sqlite3.Row
-    if request.method == 'POST':
-        fullname = request.form['fullname']
-        position_id = request.form['position']
-        conn.execute('INSERT INTO coach (cname, pid) VALUES (?, ?)', (fullname, position_id))
-        conn.commit()
-    coaches = conn.execute('SELECT c.cid, c.cname, p.pname as position_name FROM coach c JOIN position p ON c.pid=p.pid').fetchall()
-    positions = conn.execute('SELECT * FROM position').fetchall()
-    for p in positions:
-        print(dict(p))
+
+    coaches = conn.execute('''
+        SELECT c.cid, c.cname, p.pname AS position_name, c.image as image
+        FROM coach c
+        JOIN position p ON c.pid = p.pid
+    ''').fetchall()
 
     conn.close()
-    return render_template('coaches.html', coaches=coaches, positions=positions)
+    return render_template('coaches.html', coaches=coaches)
 
 @app.route('/coach/delete/<int:id>')
 def delete_coach(id):
@@ -39,17 +41,75 @@ def delete_coach(id):
 def edit_coach(id):
     conn = sqlite3.connect(DB_NAME)
     conn.row_factory = sqlite3.Row
+
     if request.method == 'POST':
         fullname = request.form['fullname']
         position_id = request.form['position']
-        conn.execute('UPDATE coach SET cname=?, pid=? WHERE cid=?', (fullname, position_id, id))
+        achievements = request.form['achievements']   # ⭐ ЭНЭ ЧУХАЛ
+
+        image_file = request.files['image']
+        old_image = request.form['old_image']
+        filename = old_image
+
+        if image_file and image_file.filename != '':
+            filename = secure_filename(image_file.filename)
+            image_file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+
+        conn.execute('''
+            UPDATE coach
+            SET cname=?,
+                pid=?,
+                achievements=?,
+                image=?
+            WHERE cid=?
+        ''', (fullname, position_id, achievements, filename, id))
+
         conn.commit()
         conn.close()
         return redirect(url_for('coaches'))
-    coach = conn.execute('SELECT * FROM coach WHERE cid=?', (id,)).fetchone()
+
+    coach = conn.execute(
+        'SELECT * FROM coach WHERE cid=?', (id,)
+    ).fetchone()
+
     positions = conn.execute('SELECT * FROM position').fetchall()
     conn.close()
-    return render_template('edit_coach.html', coach=coach, positions=positions)
+
+    return render_template(
+        'coach_edit.html',
+        coach=coach,
+        positions=positions
+    )
+
+
+@app.route('/coach/add', methods=['GET', 'POST'])
+def add_coach():
+    conn = sqlite3.connect(DB_NAME)
+    conn.row_factory = sqlite3.Row
+
+    if request.method == 'POST':
+        fullname = request.form['fullname']
+        position_id = request.form['position']
+        achievements = request.form['achievements']
+
+        image_file = request.files['image']
+        filename = None
+
+        if image_file and image_file.filename != '':
+            filename = secure_filename(image_file.filename)
+            image_file.save(os.path.join(app.config['UPLOAD_FOLDER'], filename))
+
+        conn.execute(
+            'INSERT INTO coach (cname, pid, achievements, image) VALUES (?, ?, ?, ?)',
+            (fullname, position_id, achievements, filename)
+        )
+        conn.commit()
+        conn.close()
+        return redirect(url_for('coaches'))
+
+    positions = conn.execute('SELECT * FROM position').fetchall()
+    conn.close()
+    return render_template('coach_add.html', positions=positions)
 
 
 @app.route('/members', methods=['GET', 'POST'])
@@ -143,6 +203,46 @@ def edit_exercise(id):
     members = conn.execute('SELECT * FROM member').fetchall()
     conn.close()
     return render_template('edit_exercise.html', exercise=exercise, categories=categories, coaches=coaches, members = members)
+
+
+@app.route('/coach/<int:id>')
+def coach_profile(id):
+    conn = sqlite3.connect(DB_NAME)
+    conn.row_factory = sqlite3.Row
+
+    # Coach info
+    coach = conn.execute('''
+        SELECT c.*, p.pname AS position_name
+        FROM coach c
+        JOIN position p ON c.pid = p.pid
+        WHERE c.cid = ?
+    ''', (id,)).fetchone()
+
+    # Coach-ийн хариуцсан members
+    members = conn.execute('''
+        SELECT m.mname
+        FROM member m
+        JOIN exercise e ON m.mid = e.mid
+        WHERE e.cid = ?
+    ''', (id,)).fetchall()
+
+    # Coach-ийн дасгалууд
+    exercises = conn.execute('''
+        SELECT ec.ename
+        FROM exercise e
+        JOIN exerciseCategory ec ON e.eid = ec.eid
+        WHERE e.cid = ?
+    ''', (id,)).fetchall()
+
+    conn.close()
+    return render_template(
+        'coach_profile.html',
+        coach=coach,
+        members=members,
+        exercises=exercises
+    )
+
+
 
 if __name__ == '__main__':
     app.run(debug=True)
